@@ -1,7 +1,4 @@
-//
-// lib/views/ajout_redacteur_page.dart  –  VUE (formulaire d'ajout)
-//
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../controllers/redacteur_controller.dart';
 import '../theme/app_theme.dart';
 import '../utils/validateurs.dart';
@@ -20,43 +17,50 @@ class _AjoutRedacteurPageState extends State<AjoutRedacteurPage> {
   final _formKey = GlobalKey<FormState>();
   final _nomController = TextEditingController();
   final _specialiteController = TextEditingController();
+  final _nomFocus = FocusNode(); // pour replacer le curseur sur « Nom »
   final ButtonStyle stylebouton = AppTheme.styleBouton;
-  bool _enCours = false; // évite les doubles appuis
+  bool _enCours = false;
 
-  // Libère les contrôleurs pour éviter les fuites de mémoire
   @override
   void dispose() {
     _nomController.dispose();
     _specialiteController.dispose();
+    _nomFocus.dispose();
     super.dispose();
   }
 
+  // Vide les champs et efface les messages d'erreur du formulaire
+  void _viderChamps() {
+    _nomController.clear();
+    _specialiteController.clear();
+    _formKey.currentState?.reset();
+  }
+
   Future<void> _ajouterRedacteur() async {
-    // Valide le formulaire (champs non vides, longueur minimale)
     if (!_formKey.currentState!.validate()) return;
+
+    final nom = _nomController.text.trim();
+    final specialite = _specialiteController.text.trim();
 
     setState(() => _enCours = true);
     try {
-      // La vue appelle le contrôleur : jamais Firestore directement
-      await widget.controller.ajouterRedacteur(
-        _nomController.text.trim(),
-        _specialiteController.text.trim(),
+      await widget.controller.ajouterRedacteur(nom, specialite);
+      if (!mounted) return;
+
+      _viderChamps(); // champs vides, prêts pour un autre rédacteur
+
+      await afficherDialogueSucces(
+        context,
+        'Le rédacteur « $nom » ($specialite) a été ajouté avec succès !',
       );
       if (!mounted) return;
-      await _afficherSuccesDialog();
+      _nomFocus.requestFocus(); // curseur sur le champ « Nom »
     } catch (e) {
       if (!mounted) return;
       afficherErreur(context, e);
     } finally {
       if (mounted) setState(() => _enCours = false);
     }
-  }
-
-  // Boîte de dialogue de réussite, puis retour à la page précédente
-  Future<void> _afficherSuccesDialog() async {
-    await afficherDialogueSucces(context, 'Rédacteur ajouté avec succès !');
-    if (!mounted) return;
-    Navigator.of(context).pop();
   }
 
   @override
@@ -71,6 +75,7 @@ class _AjoutRedacteurPageState extends State<AjoutRedacteurPage> {
             children: [
               TextFormField(
                 controller: _nomController,
+                focusNode: _nomFocus,
                 textInputAction: TextInputAction.next,
                 decoration: AppTheme.champ('Nom', Icons.person),
                 validator: Validateurs.nom,

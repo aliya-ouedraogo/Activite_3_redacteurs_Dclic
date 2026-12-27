@@ -1,11 +1,9 @@
-//
-// lib/views/redacteur_info_page.dart  –  VUE (liste en temps réel)
-//
 import 'package:cloud_firestore/cloud_firestore.dart'; // type QuerySnapshot uniquement
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../controllers/redacteur_controller.dart';
 import '../models/redacteur.dart';
 import '../theme/app_theme.dart';
+import '../widgets/dialogues.dart';
 import 'ajout_redacteur_page.dart';
 import 'modifier_redacteur_page.dart';
 import 'supprimer_redacteur_page.dart';
@@ -15,25 +13,32 @@ class RedacteurInfoPage extends StatelessWidget {
 
   final RedacteurController controller;
 
+  // Ouvre une page, puis affiche le message qu'elle renvoie (s'il y en a un).
+  // On utilise le contexte de la page liste (toujours présent), pas celui de
+  // la carte, qui disparaît quand le rédacteur est supprimé.
+  Future<void> _ouvrir(BuildContext context, Widget page) async {
+    final message = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (_) => page),
+    );
+    if (message != null && context.mounted) {
+      afficherMessage(context, message);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Informations des rédacteurs')),
-      // Bouton rapide pour ajouter un rédacteur
       floatingActionButton: FloatingActionButton(
         tooltip: 'Ajouter un rédacteur',
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => AjoutRedacteurPage(controller: controller),
-          ),
-        ),
+        onPressed: () =>
+            _ouvrir(context, AjoutRedacteurPage(controller: controller)),
         child: const Icon(Icons.add),
       ),
-      // StreamBuilder : la liste se met à jour automatiquement
       body: StreamBuilder<QuerySnapshot>(
         stream: controller.redacteursStream,
-        builder: (context, snapshot) {
+        builder: (_, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text('Erreur : ${snapshot.error}'));
           }
@@ -62,7 +67,7 @@ class RedacteurInfoPage extends StatelessWidget {
                 child: ListView.builder(
                   padding: const EdgeInsets.only(bottom: 80),
                   itemCount: redacteurs.length,
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     final redacteur = redacteurs[index];
                     return Card(
                       margin: const EdgeInsets.symmetric(
@@ -86,28 +91,22 @@ class RedacteurInfoPage extends StatelessWidget {
                               tooltip: 'Modifier',
                               icon: const Icon(Icons.edit,
                                   color: AppTheme.violet),
-                              onPressed: () => Navigator.push(
+                              onPressed: () => _ouvrir(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (_) => ModifierRedacteurPage(
+                                ModifierRedacteurPage(
                                     redacteur: redacteur,
-                                    controller: controller,
-                                  ),
-                                ),
+                                    controller: controller),
                               ),
                             ),
                             IconButton(
                               tooltip: 'Supprimer',
                               icon: const Icon(Icons.delete,
                                   color: AppTheme.danger),
-                              onPressed: () => Navigator.push(
+                              onPressed: () => _ouvrir(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (_) => SupprimerRedacteurPage(
+                                SupprimerRedacteurPage(
                                     redacteur: redacteur,
-                                    controller: controller,
-                                  ),
-                                ),
+                                    controller: controller),
                               ),
                             ),
                           ],

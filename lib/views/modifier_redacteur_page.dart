@@ -1,7 +1,4 @@
-//
-// lib/views/modifier_redacteur_page.dart  –  VUE (modification)
-//
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../controllers/redacteur_controller.dart';
 import '../models/redacteur.dart';
 import '../theme/app_theme.dart';
@@ -25,7 +22,6 @@ class _ModifierRedacteurPageState extends State<ModifierRedacteurPage> {
   late final TextEditingController _specialiteController;
   bool _enCours = false;
 
-  // Préremplit les champs avec les données actuelles du rédacteur
   @override
   void initState() {
     super.initState();
@@ -44,17 +40,33 @@ class _ModifierRedacteurPageState extends State<ModifierRedacteurPage> {
   Future<void> _enregistrerModifications() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final nom = _nomController.text.trim();
+    final specialite = _specialiteController.text.trim();
+
+    // Alerte si rien n'a changé
+    if (nom == widget.redacteur.nom &&
+        specialite == widget.redacteur.specialite) {
+      afficherMessage(context, 'Aucune modification à enregistrer.');
+      return;
+    }
+
     setState(() => _enCours = true);
     try {
-      await widget.controller.modifierRedacteur(
-        widget.redacteur.id,
-        _nomController.text.trim(),
-        _specialiteController.text.trim(),
+      await widget.controller
+          .modifierRedacteur(widget.redacteur.id, nom, specialite);
+      if (!mounted) return;
+
+      // Champs vidés une fois l'enregistrement terminé
+      _nomController.clear();
+      _specialiteController.clear();
+
+      await afficherDialogueSucces(
+        context,
+        'Les informations de « $nom » ont été modifiées avec succès !',
       );
       if (!mounted) return;
-      await afficherDialogueSucces(context, 'Rédacteur modifié avec succès !');
-      if (!mounted) return;
-      Navigator.of(context).pop();
+      // Retour à la liste, avec un message qui s'y affichera
+      Navigator.of(context).pop('Informations de « $nom » modifiées.');
     } catch (e) {
       if (!mounted) return;
       afficherErreur(context, e);

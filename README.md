@@ -53,6 +53,8 @@ docs/GUIDE_FIREBASE.md                 # configuration Firebase pas à pas
 4. **Validation renforcée** (champ obligatoire, 2 caractères minimum) dans une classe testable `Validateurs`.
 5. **Boutons désactivés + indicateur** pendant l'enregistrement (évite les doublons) et **messages d'erreur** (`try/catch`) si Firestore échoue.
 6. **Page de confirmation de suppression** plus explicite (icône d'alerte, nom et spécialité rappelés, bouton Annuler).
+7. **Alertes** boîtes de dialogue pour l'ajout, la modification et la suppression.
+8. **Vidage automatique des champs**
 
 ## Configuration de Firebase
 Voir **`docs/GUIDE_FIREBASE.md`** (création du projet, Firestore, `google-services.json`, Gradle, dépannage). En résumé :

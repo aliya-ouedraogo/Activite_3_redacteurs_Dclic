@@ -3,7 +3,7 @@
 // Toutes les couleurs de l'application sont définies ici : pour changer
 // l'identité visuelle, il suffit de modifier ce fichier.
 //
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppTheme {
   AppTheme._();

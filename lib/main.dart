@@ -2,7 +2,7 @@
 // lib/main.dart  –  point d'entrée
 //
 import 'package:firebase_core/firebase_core.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'views/page_accueil.dart';
 

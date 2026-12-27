@@ -2,7 +2,7 @@
 // Page d'accueil + menu Drawer. Le contrôleur est créé ici puis
 // transmis aux autres pages (injection de dépendance).
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../controllers/redacteur_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/section_icone.dart';

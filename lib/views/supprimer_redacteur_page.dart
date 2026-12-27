@@ -1,7 +1,7 @@
 //
 // lib/views/supprimer_redacteur_page.dart  –  VUE (confirmation)
 //
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../controllers/redacteur_controller.dart';
 import '../models/redacteur.dart';
 import '../theme/app_theme.dart';
@@ -21,14 +21,16 @@ class SupprimerRedacteurPage extends StatefulWidget {
 class _SupprimerRedacteurPageState extends State<SupprimerRedacteurPage> {
   bool _enCours = false;
 
-  Future<void> _supprimer() async {
+    Future<void> _supprimer() async {
+    final nom = widget.redacteur.nom;
     setState(() => _enCours = true);
     try {
       await widget.controller.supprimerRedacteur(widget.redacteur.id);
       if (!mounted) return;
-      await afficherDialogueSucces(context, 'Rédacteur supprimé avec succès !');
+      await afficherDialogueSucces(
+          context, 'Le rédacteur « $nom » a été supprimé avec succès !');
       if (!mounted) return;
-      Navigator.of(context).pop(); // retour à la liste
+      Navigator.of(context).pop('« $nom » a été supprimé.'); // message pour la liste
     } catch (e) {
       if (!mounted) return;
       afficherErreur(context, e);
