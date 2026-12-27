@@ -7,10 +7,14 @@ Réalisé par : Aliya Ouedraogo
 Module « rédacteurs » du magazine numérique **Magazine Infos** : l'utilisateur peut **ajouter, consulter (en temps réel), modifier et supprimer** des rédacteurs. Les données sont stockées dans **Cloud Firestore** (collection `redacteurs`, champs `nom` et `specialite`).
 
 ## Captures d'écran
-<!-- Ajoutez vos captures dans docs/ puis décommentez / adaptez -->
-| Accueil | Menu | Ajout | Liste | Modification | Suppression 
-|---|---|---|---|---|---|---|
-| ![](docs/accueil.png) | ![](docs/menu.png) | ![](docs/ajout.png) | ![](docs/liste.png) | ![](docs/modif.png) | ![](docs/sup.png) |
+
+| Accueil | Menu | Ajout |
+| :---: | :---: | :---: |
+| <img src="docs/accueil.png" width="220" alt="Accueil"> | <img src="docs/menu.png" width="220" alt="Menu"> | <img src="docs/ajout.png" width="220" alt="Ajout"> |
+
+| Liste | Modification | Suppression |
+| :---: | :---: | :---: |
+| <img src="docs/liste.png" width="220" alt="Liste"> | <img src="docs/modif.png" width="220" alt="Modification"> | <img src="docs/sup.png" width="220" alt="Suppression"> |
 
 ## Architecture MVC
 ```
