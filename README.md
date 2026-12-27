@@ -8,9 +8,9 @@ Module « rédacteurs » du magazine numérique **Magazine Infos** : l'utilisate
 
 ## Captures d'écran
 <!-- Ajoutez vos captures dans docs/ puis décommentez / adaptez -->
-| Accueil | Menu | Ajout | Liste | Modification | Suppression | Firestore |
+| Accueil | Menu | Ajout | Liste | Modification | Suppression 
 |---|---|---|---|---|---|---|
-| ![](docs/accueil.png) | ![](docs/menu.png) | ![](docs/ajout.png) | ![](docs/liste.png) | ![](docs/modification.png) | ![](docs/suppression.png) | ![](docs/firestore.png) |
+| ![](docs/accueil.png) | ![](docs/menu.png) | ![](docs/ajout.png) | ![](docs/liste.png) | ![](docs/modif.png) | ![](docs/sup.png) |
 
 ## Architecture MVC
 ```
